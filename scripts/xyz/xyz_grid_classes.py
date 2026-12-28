@@ -122,11 +122,13 @@ class SharedSettingsStackHelper():
     sdnq_quant_mode = None
     attention_settings = None
     samples_format = None
+    pag_apply_layers = None
 
     def __enter__(self):
         # Save overridden settings so they can be restored later
         self.prompt_attention = shared.opts.prompt_attention
         self.schedulers_sigma_adjust = shared.opts.schedulers_sigma_adjust
+        self.schedulers_sigma = shared.opts.schedulers_sigma
         self.schedulers_timestep_spacing = shared.opts.schedulers_timestep_spacing
         self.schedulers_timesteps_range = shared.opts.schedulers_timesteps_range
         self.schedulers_solver_order = shared.opts.schedulers_solver_order
@@ -161,6 +163,7 @@ class SharedSettingsStackHelper():
         self.disable_apply_params = shared.opts.disable_apply_params
         self.sdnq_quant_mode = shared.opts.sdnq_quantize_weights_mode
         self.samples_format = shared.opts.samples_format
+        self.pag_apply_layers = shared.opts.pag_apply_layers
         self.attention_settings = save_attention()
         shared.opts.data["disable_apply_metadata"] = []
         shared.opts.data["disable_apply_params"] = ''
@@ -178,6 +181,7 @@ class SharedSettingsStackHelper():
         shared.opts.data["prompt_attention"] = self.prompt_attention
         shared.opts.data["schedulers_solver_order"] = self.schedulers_solver_order
         shared.opts.data["schedulers_sigma_adjust"] = self.schedulers_sigma_adjust
+        shared.opts.data["schedulers_sigma"] = self.schedulers_sigma
         shared.opts.data["schedulers_timestep_spacing"] = self.schedulers_timestep_spacing
         shared.opts.data["schedulers_timesteps_range"] = self.schedulers_timesteps_range
         shared.opts.data["schedulers_beta_schedule"] = self.schedulers_beta_schedule
@@ -189,6 +193,7 @@ class SharedSettingsStackHelper():
         shared.opts.data["scheduler_eta"] = self.scheduler_eta
         shared.opts.data["eta_noise_seed_delta"] = self.eta_noise_seed_delta
         shared.opts.data["samples_format"] = self.samples_format
+        shared.opts.data["pag_apply_layers"] = self.pag_apply_layers
         shared.opts.data["cfgzero_enabled"] = self.cfgzero_enabled
         shared.opts.data["freeu_b1"] = self.freeu_b1
         shared.opts.data["freeu_b2"] = self.freeu_b2
